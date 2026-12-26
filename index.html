@@ -1,76 +1,234 @@
-60).padStart(2, '0');
-        document.getElementById("timer-display").textContent = `⏱ ${m}:${s}`;
-        if (left <= 0) {
-          clearInterval(timerInterval);
-          document.getElementById("timer-display").textContent = "⏱ Expired";
-        }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Followers Boost - Instant Instagram Services</title>
+  <style>
+    :root { --bg:#f5f3ff; --surface:#fff; --primary:#7c3aed; --primary-dark:#5b21b6; --primary-soft:#ede9fe; --text:#1e1b4b; --muted:#64748b; --border:#e9d5ff; --success:#16a34a; --danger:#dc2626; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:linear-gradient(180deg,#ede9fe 0%,#faf5ff 100%); color:var(--text); min-height:100vh; padding-bottom:36px; }
+    .app { max-width:480px; margin:0 auto; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .brand h1 { font-size:18px; font-weight:800; }
+    .brand span { font-size:11px; color:var(--primary); font-weight:600; }
+    .orders-btn { background:var(--primary-soft); color:var(--primary-dark); border:1px solid var(--border); padding:8px 12px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; }
+    .hero { margin:14px 16px 6px; padding:18px; border-radius:20px; background:linear-gradient(135deg,#6d28d9,#9333ea); color:#fff; }
+    .hero h2 { font-size:20px; margin-bottom:4px; }
+    .hero p { font-size:12.5px; opacity:.95; }
+    .section { padding:14px 16px 4px; }
+    .section-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .section-title h3 { font-size:15px; font-weight:800; }
+    .pill { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--primary-soft); color:var(--primary-dark); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .grid.single { grid-template-columns:1fr; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px; cursor:pointer; }
+    .card.featured { border:1.5px solid #3b82f6; background:linear-gradient(135deg,#eff6ff,#fff); flex-direction:row; align-items:center; justify-content:space-between; }
+    .card-title { font-size:13.5px; font-weight:800; }
+    .card-sub { font-size:11px; color:var(--muted); }
+    .price { font-size:18px; font-weight:800; color:var(--primary-dark); }
+    .buy-tag { background:var(--primary); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; border-radius:10px; display:inline-block; }
+    .feedback-list { display:flex; flex-direction:column; gap:8px; max-height:360px; overflow-y:auto; }
+    .fb-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:11px 12px; }
+    .fb-head { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:4px; }
+    .fb-text { font-size:12.5px; color:#334155; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.6); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:100%; max-width:480px; background:#fff; border-radius:24px 24px 0 0; padding:16px 18px 24px; max-height:92vh; overflow-y:auto; }
+    .modal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .timer-pill { background:#fee2e2; color:var(--danger); font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; }
+    .close-btn { background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; font-weight:700; cursor:pointer; }
+    .summary-box { background:var(--primary-soft); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .qr-box { text-align:center; background:#faf5ff; border:1.5px dashed var(--primary); border-radius:16px; padding:14px; margin-bottom:12px; }
+    .qr-box img { width:190px; height:190px; background:#fff; padding:8px; border-radius:12px; }
+    .upi-btn { display:inline-block; background:var(--primary-dark); color:#fff; text-decoration:none; font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px; margin-top:6px; }
+    label { display:block; font-size:12px; font-weight:700; margin-bottom:5px; }
+    input { width:100%; padding:11px; border-radius:12px; border:1.5px solid #cbd5e1; font-size:14px; margin-bottom:10px; }
+    .submit-btn { width:100%; padding:13px; border:none; border-radius:14px; background:var(--primary); color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
+    .order-item { border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#faf5ff; font-size:12.5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Followers Boost</h1>
+        <span>Instant SMM &amp; UPI Auto-QR</span>
+      </div>
+      <button class="orders-btn" onclick="openOrdersModal()">My Orders</button>
+    </header>
+
+    <section class="hero">
+      <h2>Fast &amp; Trusted Instagram Growth</h2>
+      <p>Select any package below. Exact amount UPI QR opens with a 10-minute timer.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Instagram Followers</h3><span class="pill">NON DROP</span></div>
+      <div class="grid" id="followers-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Instagram Reels Views</h3><span class="pill">SUPER FAST</span></div>
+      <div class="grid" id="views-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Instagram Blue Tick</h3><span class="pill">VERIFIED</span></div>
+      <div class="grid single" id="bluetick-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Instagram Likes</h3><span class="pill">REELS / POSTS</span></div>
+      <div class="grid" id="likes-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Customer Feedback (50)</h3><span class="pill">4.9 ★ Reviews</span></div>
+      <div class="feedback-list" id="feedback-list"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="timer-pill" id="timer-display">⏱ 10:00</div>
+        <button class="close-btn" onclick="closeCheckout()">×</button>
+      </div>
+      <div id="checkout-form-view">
+        <div class="summary-box">
+          <div>
+            <div style="font-size:14px;font-weight:800;" id="m-title"></div>
+            <div style="font-size:11.5px;color:#64748b;" id="m-sub"></div>
+          </div>
+          <div style="font-size:22px;font-weight:800;color:#5b21b6;" id="m-price"></div>
+        </div>
+        <div class="qr-box">
+          <img id="qr-img" src="" alt="UPI Payment QR" />
+          <div style="font-size:12px;color:#475569;">Scan &amp; pay exact amount via any UPI app</div>
+          <a id="upi-deep-link" class="upi-btn" href="#">Open GPay / PhonePe / Paytm</a>
+        </div>
+        <label for="ig-link">Instagram ID / Username / Reels Link</label>
+        <input id="ig-link" type="text" placeholder="@your_username or reel link" />
+        <label for="utr-input">UTR / Reference Number (12 digits)</label>
+        <input id="utr-input" type="text" inputmode="numeric" maxlength="12" placeholder="12-digit UTR" />
+        <div id="form-error" style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:8px;display:none;"></div>
+        <button class="submit-btn" onclick="submitOrder()">Submit Order</button>
+      </div>
+      <div id="checkout-success-view" style="display:none;text-align:center;padding:18px 8px;">
+        <h3 style="color:#16a34a;margin-bottom:6px;">Order Complete!</h3>
+        <p id="success-desc" style="font-size:13px;color:#475569;margin-bottom:14px;"></p>
+        <button class="submit-btn" onclick="closeCheckout()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="orders-modal">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>My Orders</h3>
+        <button class="close-btn" onclick="closeOrdersModal()">×</button>
+      </div>
+      <div id="orders-container"></div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = { brandName: "Followers Boost", upiId: "Followers7282@nyes", timerSeconds: 600 };
+    const SERVICES = {
+      followers: [
+        { id:"f-10k", title:"10K FOLLOWERS", sub:"Non Drop", price:70 },
+        { id:"f-20k", title:"20K FOLLOWERS", sub:"Non Drop", price:90 },
+        { id:"f-50k", title:"50K FOLLOWERS", sub:"Non Drop", price:250 },
+        { id:"f-70k", title:"70K FOLLOWERS", sub:"Non Drop", price:320 },
+        { id:"f-100k", title:"100K FOLLOWERS", sub:"Non Drop", price:480 }
+      ],
+      views: [
+        { id:"v-10k", title:"10K VIEWS", sub:"Reels Fast", price:40 },
+        { id:"v-20k", title:"20K VIEWS", sub:"Reels Fast", price:80 },
+        { id:"v-50k", title:"50K VIEWS", sub:"Reels Fast", price:139 },
+        { id:"v-70k", title:"70K VIEWS", sub:"Reels Fast", price:166 },
+        { id:"v-100k", title:"100K VIEWS", sub:"Reels Fast", price:270 }
+      ],
+      bluetick: [{ id:"bt-life", title:"BLUE TICK LIFETIME", sub:"Verified Setup", price:189 }],
+      likes: [
+        { id:"l-5k", title:"5K LIKES", sub:"Reels / Posts", price:48 },
+        { id:"l-10k", title:"10K LIKES", sub:"Reels / Posts", price:68 },
+        { id:"l-20k", title:"20K LIKES", sub:"Reels / Posts", price:79 },
+        { id:"l-50k", title:"50K LIKES", sub:"Reels / Posts", price:170 },
+        { id:"l-100k", title:"100K LIKES", sub:"Reels / Posts", price:280 }
+      ]
+    };
+    const NAMES_50 = ["Riya Das","Subham Roy","Arjun Mondal","Puja Saha","Suman Ghosh","Ananya Paul","Rahul Karmakar","Priya Sarkar","Debjyoti Sen","Mousumi Dey","Vikram Halder","Sneha Chatterjee","Amit Biswas","Tania Mukherjee","Rohan Dutta","Payel Majumdar","Sayan Naskar","Koyel Banerjee","Sourav Malakar","Neha Shaw","Bikram Patra","Shreya Gupta","Deepak Yadav","Ritu Verma","Karan Singh","Sujoy Pramanik","Moumita Roy","Arijit Ghosh","Pritam Das","Smita Mondal","Abhishek Kumar","Tumpa Sarkar","Rakesh Paul","Susmita Sen","Nikhil Roy","Joya Das","Partha Ghosh","Sathi Mondal","Raja Halder","Piyali Dey","Sanjoy Biswas","Dipa Chatterjee","Manish Sharma","Kavita Devi","Akash Roy","Sonia Saha","Dipankar Das","Mitu Sarkar","Sagar Mondal","Rina Ghosh"];
+    const FEEDBACK_MSGS = ["thanks good srevice 10k followers complete just 19 minit","thanks my blue tick set only 7 minutes","amar 100k views complete 30 minit modhe thanks ❤🥰"];
+
+    function renderGrid(id, items, featured=false) {
+      document.getElementById(id).innerHTML = items.map(item => `
+        <div class="card ${featured?'featured':''}" onclick='openCheckout(${JSON.stringify(item)})'>
+          <div><div class="card-title">${item.title}</div><div class="card-sub">${item.sub}</div></div>
+          <div style="display:flex;align-items:center;gap:8px;justify-content:space-between;">
+            <span class="price">₹${item.price}</span><span class="buy-tag">BUY</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    function renderFeedbacks() {
+      document.getElementById("feedback-list").innerHTML = NAMES_50.map((n,i)=>`
+        <div class="fb-card"><div class="fb-head"><span>${n} ✔</span><span style="color:#f59e0b;">★★★★★</span></div><div class="fb-text">${FEEDBACK_MSGS[i%FEEDBACK_MSGS.length]}</div></div>
+      `).join('');
+    }
+
+    let selectedItem=null, timerInterval=null;
+    function openCheckout(item) {
+      selectedItem=item;
+      document.getElementById("m-title").textContent=item.title;
+      document.getElementById("m-sub").textContent=item.sub;
+      document.getElementById("m-price").textContent="₹"+item.price;
+      document.getElementById("ig-link").value="";
+      document.getElementById("utr-input").value="";
+      document.getElementById("form-error").style.display="none";
+      document.getElementById("checkout-form-view").style.display="block";
+      document.getElementById("checkout-success-view").style.display="none";
+      const upiUrl=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.brandName)}&am=${item.price}&cu=INR&tn=${encodeURIComponent(item.title)}`;
+      document.getElementById("upi-deep-link").href=upiUrl;
+      document.getElementById("qr-img").src=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      startTimer(CONFIG.timerSeconds);
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+    function closeCheckout(){ document.getElementById("checkout-modal").classList.remove("open"); if(timerInterval) clearInterval(timerInterval); }
+    function startTimer(sec){
+      if(timerInterval) clearInterval(timerInterval);
+      let left=sec;
+      const tick=()=>{
+        const m=String(Math.floor(left/60)).padStart(2,"0"), s=String(left%60).padStart(2,"0");
+        document.getElementById("timer-display").textContent=`⏱ ${m}:${s}`;
+        if(left<=0){ clearInterval(timerInterval); document.getElementById("timer-display").textContent="⏱ Expired"; }
         left--;
       };
-      update();
-      timerInterval = setInterval(update, 1000);
+      tick(); timerInterval=setInterval(tick,1000);
     }
-
-    function submitOrder() {
-      const link = document.getElementById("ig-link").value.trim();
-      const utr = document.getElementById("utr-input").value.trim();
-      const err = document.getElementById("form-error");
-
-      if (!link) {
-        err.textContent = "Please enter your Instagram ID / Username / Reels Link.";
-        err.style.display = "block";
-        return;
-      }
-      if (!/^\d{12}$/.test(utr)) {
-        err.textContent = "Please enter a valid 12-digit UTR number.";
-        err.style.display = "block";
-        return;
-      }
-
-      err.style.display = "none";
-      const orderId = "FB" + Math.floor(100000 + Math.random() * 900000);
-      const order = {
-        orderId,
-        title: selectedItem.title,
-        price: selectedItem.price,
-        link,
-        utr,
-        date: new Date().toLocaleString()
-      };
-
-      const orders = JSON.parse(localStorage.getItem("fb_orders") || "[]");
-      orders.unshift(order);
+    function submitOrder(){
+      const link=document.getElementById("ig-link").value.trim(), utr=document.getElementById("utr-input").value.trim(), err=document.getElementById("form-error");
+      if(!link){ err.textContent="Instagram ID / Link দিন।"; err.style.display="block"; return; }
+      if(!/^\d{12}$/.test(utr)){ err.textContent="সঠিক ১২ সংখ্যার UTR দিন।"; err.style.display="block"; return; }
+      err.style.display="none";
+      const orderId="FB"+Math.floor(100000+Math.random()*900000);
+      const orders=JSON.parse(localStorage.getItem("fb_orders")||"[]");
+      orders.unshift({ orderId, title:selectedItem.title, price:selectedItem.price, link, utr, date:new Date().toLocaleString() });
       localStorage.setItem("fb_orders", JSON.stringify(orders));
-
-      document.getElementById("checkout-form-view").style.display = "none";
-      document.getElementById("checkout-success-view").style.display = "block";
-      document.getElementById("success-desc").textContent =
-        `Order ID: ${orderId} • ${selectedItem.title} (₹${selectedItem.price}) submitted for ${link}.`;
-      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("checkout-form-view").style.display="none";
+      document.getElementById("checkout-success-view").style.display="block";
+      document.getElementById("success-desc").textContent=`Order ID: ${orderId} • ${selectedItem.title} (₹${selectedItem.price})`;
+      if(timerInterval) clearInterval(timerInterval);
     }
-
-    function openOrdersModal() {
-      const orders = JSON.parse(localStorage.getItem("fb_orders") || "[]");
-      const container = document.getElementById("orders-container");
-      if (!orders.length) {
-        container.innerHTML = `<p style="text-align:center;color:#64748b;padding:24px 0;">No order history found.</p>`;
-      } else {
-        container.innerHTML = orders.map(o => `
-          <div class="order-item">
-            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;">
-              <span>${o.title}</span>
-              <span style="color:#5b21b6;">₹${o.price}</span>
-            </div>
-            <div style="color:#475569;">ID: ${o.orderId} • UTR: ${o.utr}</div>
-            <div style="color:#64748b;font-size:11px;margin-top:2px;">${o.link} • ${o.date}</div>
-          </div>
-        `).join('');
-      }
+    function openOrdersModal(){
+      const orders=JSON.parse(localStorage.getItem("fb_orders")||"[]");
+      document.getElementById("orders-container").innerHTML = orders.length
+        ? orders.map(o=>`<div class="order-item"><b>${o.title}</b> — ₹${o.price}<br>ID: ${o.orderId} • UTR: ${o.utr}<br><small>${o.link}</small></div>`).join("")
+        : `<p style="text-align:center;color:#64748b;padding:20px 0;">No order history found.</p>`;
       document.getElementById("orders-modal").classList.add("open");
     }
-
-    function closeOrdersModal() {
-      document.getElementById("orders-modal").classList.remove("open");
-    }
+    function closeOrdersModal(){ document.getElementById("orders-modal").classList.remove("open"); }
 
     renderGrid("followers-grid", SERVICES.followers);
     renderGrid("views-grid", SERVICES.views);
