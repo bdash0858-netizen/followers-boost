@@ -16,6 +16,14 @@
     .hero { margin:14px 16px 6px; padding:18px; border-radius:20px; background:linear-gradient(135deg,#6d28d9,#9333ea); color:#fff; }
     .hero h2 { font-size:20px; margin-bottom:4px; }
     .hero p { font-size:12.5px; opacity:.95; }
+    .stats-card { margin:12px 16px 4px; background:#fff; border:1px solid var(--border); border-radius:20px; padding:16px; box-shadow:0 8px 20px rgba(124,58,237,.08); }
+    .stats-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; }
+    .stats-title { font-size:12px; font-weight:800; letter-spacing:.5px; color:#5b21b6; text-transform:uppercase; }
+    .live-pill { font-size:10.5px; font-weight:700; color:#7c3aed; background:#ede9fe; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; }
+    .stat-num { font-size:22px; font-weight:900; color:#ea580c; line-height:1.15; }
+    .stat-num.purple { color:#7c3aed; }
+    .stat-label { font-size:11.5px; color:#64748b; font-weight:600; margin-top:2px; }
     .section { padding:14px 16px 4px; }
     .section-title { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
     .section-title h3 { font-size:15px; font-weight:800; }
@@ -24,14 +32,18 @@
     .grid.single { grid-template-columns:1fr; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px; cursor:pointer; }
     .card.featured { border:1.5px solid #3b82f6; background:linear-gradient(135deg,#eff6ff,#fff); flex-direction:row; align-items:center; justify-content:space-between; }
-    .card-title { font-size:13.5px; font-weight:800; }
-    .card-sub { font-size:11px; color:var(--muted); }
+    .card-head { display:flex; align-items:center; gap:9px; }
+    .svc-icon { width:34px; height:34px; border-radius:10px; flex-shrink:0; display:grid; place-items:center; background:linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6); color:#fff; }
+    .svc-icon.blue { background:linear-gradient(135deg,#2563eb,#38bdf8); border-radius:50%; }
+    .card-title { font-size:13px; font-weight:800; line-height:1.2; }
+    .card-sub { font-size:10.5px; color:var(--muted); margin-top:2px; }
+    .instant-mini { font-size:9.5px; font-weight:700; color:#15803d; background:#dcfce7; display:inline-block; width:fit-content; padding:2px 6px; border-radius:999px; }
     .price { font-size:18px; font-weight:800; color:var(--primary-dark); }
     .buy-tag { background:var(--primary); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; border-radius:10px; display:inline-block; }
-    .feedback-list { display:flex; flex-direction:column; gap:8px; max-height:360px; overflow-y:auto; }
+    .feedback-list { display:flex; flex-direction:column; gap:8px; max-height:420px; overflow-y:auto; }
     .fb-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:11px 12px; }
     .fb-head { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:4px; }
-    .fb-text { font-size:12.5px; color:#334155; }
+    .fb-text { font-size:12.5px; color:#334155; line-height:1.45; }
     .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.6); display:none; align-items:flex-end; justify-content:center; z-index:50; }
     .modal-backdrop.open { display:flex; }
     .modal { width:100%; max-width:480px; background:#fff; border-radius:24px 24px 0 0; padding:16px 18px 24px; max-height:92vh; overflow-y:auto; }
@@ -63,6 +75,31 @@
       <p>Select any package below. Exact amount UPI QR opens with a 10-minute timer.</p>
     </section>
 
+    <section class="stats-card">
+      <div class="stats-top">
+        <div class="stats-title">Followers Boost Real-Time Stats</div>
+        <div class="live-pill">● System Live</div>
+      </div>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num">980K</div>
+          <div class="stat-label">Orders Delivered</div>
+        </div>
+        <div>
+          <div class="stat-num purple">10M+</div>
+          <div class="stat-label">Global Orders</div>
+        </div>
+        <div>
+          <div class="stat-num">1–2 Min</div>
+          <div class="stat-label">Average Time</div>
+        </div>
+        <div>
+          <div class="stat-num purple">24/7</div>
+          <div class="stat-label">Instant Delivery</div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="section-title"><h3>Instagram Followers</h3><span class="pill">NON DROP</span></div>
       <div class="grid" id="followers-grid"></div>
@@ -84,7 +121,7 @@
     </section>
 
     <section class="section">
-      <div class="section-title"><h3>Customer Feedback (50)</h3><span class="pill">4.9 ★ Reviews</span></div>
+      <div class="section-title"><h3>Customer Feedback (100)</h3><span class="pill">4.9 ★ Reviews</span></div>
       <div class="feedback-list" id="feedback-list"></div>
     </section>
   </div>
@@ -159,22 +196,100 @@
         { id:"l-100k", title:"100K LIKES", sub:"Reels / Posts", price:280 }
       ]
     };
-    const NAMES_50 = ["Riya Das","Subham Roy","Arjun Mondal","Puja Saha","Suman Ghosh","Ananya Paul","Rahul Karmakar","Priya Sarkar","Debjyoti Sen","Mousumi Dey","Vikram Halder","Sneha Chatterjee","Amit Biswas","Tania Mukherjee","Rohan Dutta","Payel Majumdar","Sayan Naskar","Koyel Banerjee","Sourav Malakar","Neha Shaw","Bikram Patra","Shreya Gupta","Deepak Yadav","Ritu Verma","Karan Singh","Sujoy Pramanik","Moumita Roy","Arijit Ghosh","Pritam Das","Smita Mondal","Abhishek Kumar","Tumpa Sarkar","Rakesh Paul","Susmita Sen","Nikhil Roy","Joya Das","Partha Ghosh","Sathi Mondal","Raja Halder","Piyali Dey","Sanjoy Biswas","Dipa Chatterjee","Manish Sharma","Kavita Devi","Akash Roy","Sonia Saha","Dipankar Das","Mitu Sarkar","Sagar Mondal","Rina Ghosh"];
-    const FEEDBACK_MSGS = ["thanks good srevice 10k followers complete just 19 minit","thanks my blue tick set only 7 minutes","amar 100k views complete 30 minit modhe thanks ❤🥰"];
 
-    function renderGrid(id, items, featured=false) {
+    const NAMES_100 = [
+      "Riya Das","Puja Saha","Ananya Paul","Priya Sarkar","Mousumi Dey","Sneha Chatterjee","Tania Mukherjee","Payel Majumdar","Koyel Banerjee","Neha Shaw",
+      "Shreya Gupta","Ritu Verma","Moumita Roy","Smita Mondal","Tumpa Sarkar","Susmita Sen","Joya Das","Sathi Mondal","Piyali Dey","Dipa Chatterjee",
+      "Kavita Devi","Sonia Saha","Mitu Sarkar","Rina Ghosh","Bristi Roy","Poulomi Das","Tanushree Sen","Madhumita Pal","Supriya Mondal","Barnali Ghosh",
+      "Ankita Saha","Rituparna Dey","Debolina Bose","Ishita Sarkar","Chandni Roy","Nandini Paul","Antara Das","Shampa Mondal","Papri Ghosh","Subhra Sen",
+      "Aparna Saha","Monalisa Roy","Sraboni Das","Kasturi Sen","Trisha Mondal","Rumki Ghosh","Piu Saha","Labani Roy","Megha Das","Sohini Sen",
+      "Subham Roy","Arjun Mondal","Suman Ghosh","Rahul Karmakar","Debjyoti Sen","Vikram Halder","Amit Biswas","Rohan Dutta","Sayan Naskar","Sourav Malakar",
+      "Bikram Patra","Deepak Yadav","Karan Singh","Sujoy Pramanik","Arijit Ghosh","Pritam Das","Abhishek Kumar","Rakesh Paul","Nikhil Roy","Partha Ghosh",
+      "Raja Halder","Sanjoy Biswas","Manish Sharma","Akash Roy","Dipankar Das","Sagar Mondal","Souradeep Sen","Anirban Roy","Subhajit Das","Kaushik Saha",
+      "Tathagata Roy","Mainak Ghosh","Dibyendu Paul","Arnab Mondal","Saikat Das","Prasenjit Sen","Soumya Roy","Abhik Ghosh","Nilanjan Das","Subhankar Paul",
+      "Avishek Saha","Indrajit Roy","Prosenjit Das","Debasis Mondal","Ritam Ghosh","Sandeep Sen","Kunal Roy","Anupam Das","Bappa Mondal","Joydeep Ghosh"
+    ];
+
+    const FEEDBACK_100 = [
+      "thanks good srevice 10k followers complete just 19 minit",
+      "amar 100k views complete 30 minit modhe thanks ❤🥰",
+      "Super fast delivery! Got 20k followers without any drop.",
+      "ভাই ১০ মিনিটেই রিলের ভিউজ বেড়ে গেছে, একদম ভরসাযোগ্য।",
+      "Blue tick setup took barely 8 minutes, really impressed!",
+      "5k likes came super smoothly on my new reel.",
+      "Best price in market, genuine support on Instagram.",
+      "প্রথমে ভয় পেয়েছিলাম, কিন্তু ৭০ টাকার প্যাক নিতেই কাজ হয়ে গেছে।",
+      "100k views boosted my reach overnight 🔥",
+      "Clean checkout and instant QR payment, zero hassle.",
+      "লাইকগুলো খুব দ্রুত এসেছে, পেজের এনগেজমেন্ট বেড়েছে।",
+      "50k followers still non-drop after two weeks!",
+      "Very polite service and fast completion.",
+      "আমার অ্যাকাউন্টে ব্লু টিক সেট হয়ে গেছে, অসংখ্য ধন্যবাদ।",
+      "Worth every rupee, will order again soon.",
+      "রিলস ভিউজ একদম নন-ড্রপ, দারুণ সার্ভিস।",
+      "UTR submit করার কিছুক্ষণের মধ্যেই অর্ডার শুরু হয়ে যায়।",
+      "20k followers pack gave huge confidence to my page.",
+      "অনেক সস্তায় ভালো কোয়ালিটি পেলাম।",
+      "Fastest SMM page I have used on mobile.",
+      "10k likes delivered in one go, thank you!",
+      "ব্লু টিক দেখে সবাই মেসেজ করছে, খুব খুশি।",
+      "No login needed, just username and done.",
+      "70k views helped my video cross 1 lakh!",
+      "ফলোয়ার কমে যায়নি একদমই, দারুণ কাজ।",
+      "Great UI on phone, QR scan worked on first try.",
+      "10k followers complete in under 20 minutes.",
+      "সত্যিই খুব ফাস্ট ডেলিভারি, রেকমেন্ড করব।",
+      "Lifetime blue tick vibe is awesome ✨",
+      "50k likes on photo post—super clean!",
+      "পেমেন্টের পর দেরি করেনি, কাজ শুরু হয়ে গেছে।",
+      "100k followers deal is unbeatable.",
+      "Simple, fast, and reliable Instagram growth.",
+      "রিলসের ভিউজ দেখে খুব ভালো লাগছে।",
+      "Trusted seller, got my order without issue.",
+      "20k views came way faster than expected.",
+      "আমার পেজ গ্রো করতে এটা অনেক সাহায্য করেছে।",
+      "Zero drop so far, 5/5 rating.",
+      "Blue tick activation was super quick.",
+      "ভালো কোয়ালিটি আর সাশ্রয়ী দাম।",
+      "10k followers + likes combo worked great for me.",
+      "Mobile QR flow is super smooth.",
+      "একদম রিয়েল মনে হচ্ছে, কোনো ঝামেলা নেই।",
+      "50k views boosted my account nicely.",
+      "Thanks team for quick response and delivery.",
+      "ফলোয়ারগুলো খুব সুন্দরভাবে অ্যাড হয়েছে।",
+      "Best budget SMM storefront.",
+      "Got 100k views right before my campaign.",
+      "খুবই সন্তুষ্ট, পরের বারও নেব।",
+      "Smooth experience from start to finish."
+    ];
+
+    const IG_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
+    const BLUE_TICK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 12l-2.3-2.6.3-3.5-3.4-.8-1.8-3-3.3 1.4L8.7 2.1l-1.8 3-3.4.8.3 3.5L1.5 12l2.3 2.6-.3 3.5 3.4.8 1.8 3 3.3-1.4 3.3 1.4 1.8-3 3.4-.8-.3-3.5L22.5 12zm-12.1 3.7l-3.2-3.2 1.4-1.4 1.8 1.8 4.4-4.4 1.4 1.4-5.8 5.8z"/></svg>`;
+
+    function renderGrid(id, items, isBlueTick=false) {
       document.getElementById(id).innerHTML = items.map(item => `
-        <div class="card ${featured?'featured':''}" onclick='openCheckout(${JSON.stringify(item)})'>
-          <div><div class="card-title">${item.title}</div><div class="card-sub">${item.sub}</div></div>
+        <div class="card ${isBlueTick?'featured':''}" onclick='openCheckout(${JSON.stringify(item)})'>
+          <div class="card-head">
+            <div class="svc-icon ${isBlueTick?'blue':''}">${isBlueTick ? BLUE_TICK_SVG : IG_SVG}</div>
+            <div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-sub">${item.sub}</div>
+            </div>
+          </div>
+          <div class="instant-mini">instant delivery</div>
           <div style="display:flex;align-items:center;gap:8px;justify-content:space-between;">
             <span class="price">₹${item.price}</span><span class="buy-tag">BUY</span>
           </div>
         </div>
       `).join('');
     }
+
     function renderFeedbacks() {
-      document.getElementById("feedback-list").innerHTML = NAMES_50.map((n,i)=>`
-        <div class="fb-card"><div class="fb-head"><span>${n} ✔</span><span style="color:#f59e0b;">★★★★★</span></div><div class="fb-text">${FEEDBACK_MSGS[i%FEEDBACK_MSGS.length]}</div></div>
+      document.getElementById("feedback-list").innerHTML = NAMES_100.map((n,i)=>`
+        <div class="fb-card">
+          <div class="fb-head"><span>${n} ✔</span><span style="color:#f59e0b;">★★★★★</span></div>
+          <div class="fb-text">${FEEDBACK_100[i % FEEDBACK_100.length]}</div>
+        </div>
       `).join('');
     }
 
