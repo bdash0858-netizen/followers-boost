@@ -52,7 +52,7 @@
     .close-btn { background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; font-weight:700; cursor:pointer; }
     .summary-box { background:var(--primary-soft); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
     .qr-box { text-align:center; background:#faf5ff; border:1.5px dashed var(--primary); border-radius:16px; padding:14px; margin-bottom:12px; }
-    .qr-box img { width:190px; height:190px; background:#fff; padding:8px; border-radius:12px; }
+    .qr-box img { width:190px; height:190px; background:#fff; padding:14px; border-radius:12px; border:1px solid #e2e8f0; }
     @keyframes rainbowShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -319,26 +319,46 @@
       document.getElementById("checkout-form-view").style.display="block";
       document.getElementById("checkout-success-view").style.display="none";
       const upiUrl=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.brandName)}&am=${item.price}&cu=INR&tn=${encodeURIComponent(item.title)}`;
-      currentQrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(upiUrl)}`;
+      currentQrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=400x400&ecc=M&margin=4&data=${encodeURIComponent(upiUrl)}`;
       document.getElementById("qr-img").src=currentQrUrl;
       startTimer(CONFIG.timerSeconds);
       document.getElementById("checkout-modal").classList.add("open");
     }
+
     async function downloadQR() {
       if(!currentQrUrl || !selectedItem) return;
       const filename=`FollowersBoost-${selectedItem.id}-Rs${selectedItem.price}.png`;
       try {
-        const res=await fetch(currentQrUrl);
-        const blob=await res.blob();
-        const url=URL.createObjectURL(blob);
-        const a=document.createElement("a");
-        a.href=url; a.download=filename;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(()=>URL.revokeObjectURL(url),1500);
-      } catch(e) {
-        window.open(currentQrUrl,"_blank","noopener");
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = currentQrUrl;
+        });
+
+        const size = 560;
+        const pad = 68;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+
+        const pngUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = pngUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) {
+        window.open(currentQrUrl, "_blank", "noopener");
       }
     }
+
     function closeCheckout(){ document.getElementById("checkout-modal").classList.remove("open"); if(timerInterval) clearInterval(timerInterval); }
     function startTimer(sec){
       if(timerInterval) clearInterval(timerInterval);
