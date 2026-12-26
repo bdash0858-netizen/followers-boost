@@ -53,7 +53,21 @@
     .summary-box { background:var(--primary-soft); border-radius:14px; padding:12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
     .qr-box { text-align:center; background:#faf5ff; border:1.5px dashed var(--primary); border-radius:16px; padding:14px; margin-bottom:12px; }
     .qr-box img { width:190px; height:190px; background:#fff; padding:8px; border-radius:12px; }
-    .upi-btn { display:inline-block; background:var(--primary-dark); color:#fff; text-decoration:none; font-size:12.5px; font-weight:700; padding:9px 14px; border-radius:10px; margin-top:6px; }
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .dl-qr-btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      margin-top:10px; padding:7px 14px; border:none; border-radius:999px;
+      font-size:11.5px; font-weight:800; color:#fff; cursor:pointer;
+      background:linear-gradient(270deg,#ff0055,#ff7a00,#ffd000,#00c853,#00b0ff,#7c3aed,#ff0055);
+      background-size:300% 300%;
+      animation:rainbowShift 3.2s ease infinite;
+      box-shadow:0 4px 14px rgba(124,58,237,.25);
+    }
+    .dl-qr-btn:active { transform:scale(.96); }
     label { display:block; font-size:12px; font-weight:700; margin-bottom:5px; }
     input { width:100%; padding:11px; border-radius:12px; border:1.5px solid #cbd5e1; font-size:14px; margin-bottom:10px; }
     .submit-btn { width:100%; padding:13px; border:none; border-radius:14px; background:var(--primary); color:#fff; font-size:15px; font-weight:800; cursor:pointer; }
@@ -141,9 +155,9 @@
           <div style="font-size:22px;font-weight:800;color:#5b21b6;" id="m-price"></div>
         </div>
         <div class="qr-box">
-          <img id="qr-img" src="" alt="UPI Payment QR" />
-          <div style="font-size:12px;color:#475569;">Scan &amp; pay exact amount via any UPI app</div>
-          <a id="upi-deep-link" class="upi-btn" href="#">Open GPay / PhonePe / Paytm</a>
+          <img id="qr-img" src="" alt="UPI Payment QR" crossorigin="anonymous" />
+          <div style="font-size:12px;color:#475569;margin-top:4px;">Scan QR or download to gallery to pay exact amount</div>
+          <button type="button" class="dl-qr-btn" onclick="downloadQR()">⬇ Download QR</button>
         </div>
         <label for="ig-link">Instagram ID / Username / Reels Link</label>
         <input id="ig-link" type="text" placeholder="@your_username or reel link" />
@@ -293,7 +307,7 @@
       `).join('');
     }
 
-    let selectedItem=null, timerInterval=null;
+    let selectedItem=null, timerInterval=null, currentQrUrl="";
     function openCheckout(item) {
       selectedItem=item;
       document.getElementById("m-title").textContent=item.title;
@@ -305,10 +319,25 @@
       document.getElementById("checkout-form-view").style.display="block";
       document.getElementById("checkout-success-view").style.display="none";
       const upiUrl=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.brandName)}&am=${item.price}&cu=INR&tn=${encodeURIComponent(item.title)}`;
-      document.getElementById("upi-deep-link").href=upiUrl;
-      document.getElementById("qr-img").src=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      currentQrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById("qr-img").src=currentQrUrl;
       startTimer(CONFIG.timerSeconds);
       document.getElementById("checkout-modal").classList.add("open");
+    }
+    async function downloadQR() {
+      if(!currentQrUrl || !selectedItem) return;
+      const filename=`FollowersBoost-${selectedItem.id}-Rs${selectedItem.price}.png`;
+      try {
+        const res=await fetch(currentQrUrl);
+        const blob=await res.blob();
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement("a");
+        a.href=url; a.download=filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1500);
+      } catch(e) {
+        window.open(currentQrUrl,"_blank","noopener");
+      }
     }
     function closeCheckout(){ document.getElementById("checkout-modal").classList.remove("open"); if(timerInterval) clearInterval(timerInterval); }
     function startTimer(sec){
