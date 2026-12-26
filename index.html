@@ -1,0 +1,82 @@
+60).padStart(2, '0');
+        document.getElementById("timer-display").textContent = `⏱ ${m}:${s}`;
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById("timer-display").textContent = "⏱ Expired";
+        }
+        left--;
+      };
+      update();
+      timerInterval = setInterval(update, 1000);
+    }
+
+    function submitOrder() {
+      const link = document.getElementById("ig-link").value.trim();
+      const utr = document.getElementById("utr-input").value.trim();
+      const err = document.getElementById("form-error");
+
+      if (!link) {
+        err.textContent = "Please enter your Instagram ID / Username / Reels Link.";
+        err.style.display = "block";
+        return;
+      }
+      if (!/^\d{12}$/.test(utr)) {
+        err.textContent = "Please enter a valid 12-digit UTR number.";
+        err.style.display = "block";
+        return;
+      }
+
+      err.style.display = "none";
+      const orderId = "FB" + Math.floor(100000 + Math.random() * 900000);
+      const order = {
+        orderId,
+        title: selectedItem.title,
+        price: selectedItem.price,
+        link,
+        utr,
+        date: new Date().toLocaleString()
+      };
+
+      const orders = JSON.parse(localStorage.getItem("fb_orders") || "[]");
+      orders.unshift(order);
+      localStorage.setItem("fb_orders", JSON.stringify(orders));
+
+      document.getElementById("checkout-form-view").style.display = "none";
+      document.getElementById("checkout-success-view").style.display = "block";
+      document.getElementById("success-desc").textContent =
+        `Order ID: ${orderId} • ${selectedItem.title} (₹${selectedItem.price}) submitted for ${link}.`;
+      if (timerInterval) clearInterval(timerInterval);
+    }
+
+    function openOrdersModal() {
+      const orders = JSON.parse(localStorage.getItem("fb_orders") || "[]");
+      const container = document.getElementById("orders-container");
+      if (!orders.length) {
+        container.innerHTML = `<p style="text-align:center;color:#64748b;padding:24px 0;">No order history found.</p>`;
+      } else {
+        container.innerHTML = orders.map(o => `
+          <div class="order-item">
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px;">
+              <span>${o.title}</span>
+              <span style="color:#5b21b6;">₹${o.price}</span>
+            </div>
+            <div style="color:#475569;">ID: ${o.orderId} • UTR: ${o.utr}</div>
+            <div style="color:#64748b;font-size:11px;margin-top:2px;">${o.link} • ${o.date}</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById("orders-modal").classList.add("open");
+    }
+
+    function closeOrdersModal() {
+      document.getElementById("orders-modal").classList.remove("open");
+    }
+
+    renderGrid("followers-grid", SERVICES.followers);
+    renderGrid("views-grid", SERVICES.views);
+    renderGrid("bluetick-grid", SERVICES.bluetick, true);
+    renderGrid("likes-grid", SERVICES.likes);
+    renderFeedbacks();
+  </script>
+</body>
+</html>
