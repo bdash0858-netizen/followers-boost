@@ -60,9 +60,11 @@
     .fb-head { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:4px; }
     .fb-text { font-size:12.5px; color:#334155; line-height:1.45; }
 
-    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.6); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.62); display:none; align-items:flex-end; justify-content:center; z-index:50; }
     .modal-backdrop.open { display:flex; }
+    .modal-backdrop.center-modal { align-items:center; padding:16px; z-index:65; }
     .modal { width:100%; max-width:480px; background:#fff; border-radius:24px 24px 0 0; padding:16px 18px 24px; max-height:92vh; overflow-y:auto; }
+    .center-card { width:100%; max-width:380px; background:#fff; border-radius:22px; padding:16px; box-shadow:0 16px 40px rgba(15,23,42,.35); text-align:center; }
     .modal-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
     .timer-pill { background:#fee2e2; color:var(--danger); font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px; }
     .close-btn { background:#f1f5f9; border:none; width:32px; height:32px; border-radius:50%; font-size:18px; font-weight:700; cursor:pointer; }
@@ -71,9 +73,17 @@
     .qr-box { text-align:center; background:#faf5ff; border:1.5px solid var(--primary); border-radius:16px; padding:14px; margin-bottom:12px; }
     .qr-frame { display:inline-block; background:#fff; padding:24px; border-radius:16px; border:2px solid #cbd5e1; box-shadow:0 4px 12px rgba(15,23,42,.06); }
     .qr-frame img { width:180px; height:180px; display:block; background:#fff; }
-    .upi-note { font-size:12px; font-weight:700; color:#334155; margin-top:10px; }
-    .upi-row { margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; font-size:12px; font-weight:700; color:#1e1b4b; }
-    .copy-upi-btn { border:none; border-radius:999px; padding:6px 12px; font-size:11.5px; font-weight:800; cursor:pointer; background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; }
+
+    .phonepe-trigger {
+      margin-top:10px; width:100%; padding:10px 14px; border-radius:14px;
+      border:1.5px solid #5f259f; background:#f3e8ff; color:#3b0764;
+      font-size:12.5px; font-weight:800; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .phonepe-trigger span.tag {
+      background:#5f259f; color:#fff; padding:3px 9px; border-radius:999px; font-size:11px;
+    }
+    .phonepe-popup-img { width:100%; max-height:420px; object-fit:contain; border-radius:14px; border:1.5px solid #e2e8f0; background:#fff; margin:8px 0 10px; }
 
     @keyframes rainbowShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
     .dl-qr-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; padding:7px 14px; border:none; border-radius:999px; font-size:11.5px; font-weight:800; color:#fff; cursor:pointer; background:linear-gradient(270deg,#ff0055,#ff7a00,#ffd000,#00c853,#00b0ff,#7c3aed,#ff0055); background-size:300% 300%; animation:rainbowShift 3.2s ease infinite; box-shadow:0 4px 14px rgba(124,58,237,.25); }
@@ -179,11 +189,10 @@
           <div class="qr-frame">
             <img id="qr-img" src="" alt="UPI Payment QR" crossorigin="anonymous" />
           </div>
-          <div class="upi-note">PhonePe QR-এ pay না হলে UPI copy করে pay করুন</div>
-          <div class="upi-row">
-            <span id="upi-backup-text">UPI: Instag1gram-followers@kbaxis</span>
-            <button type="button" class="copy-upi-btn" onclick="copyUpiId(CONFIG.backupUpiId)">Copy UPI</button>
-          </div>
+          <button type="button" class="phonepe-trigger" onclick="openPhonePeQrModal()">
+            <span>PhonePe app দিয়ে payment করার জন্য এখানে চাপুন</span>
+            <span class="tag">Open QR</span>
+          </button>
           <button type="button" class="dl-qr-btn" onclick="downloadQR()">⬇ Download QR</button>
         </div>
         <label for="ig-link">Instagram ID / Username / Reels Link</label>
@@ -201,6 +210,19 @@
     </div>
   </div>
 
+  <!-- PhonePe QR Popup Modal -->
+  <div class="modal-backdrop center-modal" id="phonepe-qr-modal" onclick="if(event.target===this)closePhonePeQrModal()">
+    <div class="center-card">
+      <div class="modal-top" style="margin-bottom:6px;">
+        <h3 style="font-size:15px;font-weight:800;color:#3b0764;">PhonePe QR</h3>
+        <button class="close-btn" onclick="closePhonePeQrModal()">×</button>
+      </div>
+      <div style="font-size:12px;color:#475569;font-weight:600;" id="phonepe-amount-note"></div>
+      <img class="phonepe-popup-img" id="phonepe-qr-img" src="phonepe-qr.jpg" alt="PhonePe Payment QR" />
+      <a class="dl-qr-btn" href="phonepe-qr.jpg" download="FollowersBoost-PhonePe-QR.jpg" style="text-decoration:none;margin-top:0;">⬇ Save PhonePe QR</a>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="orders-modal">
     <div class="modal">
       <div class="modal-top">
@@ -215,7 +237,7 @@
     const CONFIG = {
       brandName: "Followers Boost",
       upiId: "Followers7282@nyes",
-      backupUpiId: "Instag1gram-followers@kbaxis",
+      phonepeQrImage: "phonepe-qr.jpg",
       timerSeconds: 600
     };
     const SERVICES = {
@@ -385,17 +407,18 @@
       const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.brandName)}&am=${item.price}&cu=INR&tn=${encodeURIComponent(item.title)}`;
       currentQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&ecc=M&margin=24&data=${encodeURIComponent(upiUrl)}`;
       document.getElementById("qr-img").src = currentQrUrl;
-      document.getElementById("upi-backup-text").textContent = `UPI: ${CONFIG.backupUpiId}`;
+      document.getElementById("phonepe-qr-img").src = CONFIG.phonepeQrImage;
+      document.getElementById("phonepe-amount-note").textContent = `${item.title} — ₹${item.price} (QR স্ক্যান করে হাতে অ্যামাউন্ট দিন)`;
 
       startTimer(CONFIG.timerSeconds);
       document.getElementById("checkout-modal").classList.add("open");
     }
 
-    function copyUpiId(upi) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(upi).catch(() => {});
-      }
-      alert(`UPI ID copied: ${upi}`);
+    function openPhonePeQrModal() {
+      document.getElementById("phonepe-qr-modal").classList.add("open");
+    }
+    function closePhonePeQrModal() {
+      document.getElementById("phonepe-qr-modal").classList.remove("open");
     }
 
     async function downloadQR() {
@@ -435,7 +458,7 @@
       }
     }
 
-    function closeCheckout(){ document.getElementById("checkout-modal").classList.remove("open"); if(timerInterval) clearInterval(timerInterval); }
+    function closeCheckout(){ closePhonePeQrModal(); document.getElementById("checkout-modal").classList.remove("open"); if(timerInterval) clearInterval(timerInterval); }
     function startTimer(sec){
       if(timerInterval) clearInterval(timerInterval);
       let left=sec;
