@@ -61,7 +61,7 @@
     .fb-text { font-size:12.5px; color:#334155; line-height:1.45; }
 
     .demo-video-box { background:#fff; border:1.5px solid var(--border); border-radius:16px; padding:10px; box-shadow:0 8px 20px rgba(124,58,237,.08); }
-    .demo-video-player { width:100%; border-radius:12px; display:block; background:#000; max-height:520px; }
+    .demo-video-player { width:100%; border-radius:12px; display:block; background:#000; max-height:520px; -webkit-user-select:none; user-select:none; }
 
     .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,.62); display:none; align-items:flex-end; justify-content:center; z-index:50; }
     .modal-backdrop.open { display:flex; }
@@ -185,7 +185,18 @@
     <section class="section">
       <div class="section-title"><h3>Demo Video</h3><span class="pill">LOOP</span></div>
       <div class="demo-video-box">
-        <video class="demo-video-player" id="demo-video" src="demo-video.mp4" controls loop playsinline preload="metadata"></video>
+        <video
+          class="demo-video-player"
+          id="demo-video"
+          src="demo-video.mp4"
+          controls
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          loop
+          playsinline
+          preload="metadata"
+          oncontextmenu="return false;"
+        ></video>
       </div>
     </section>
   </div>
