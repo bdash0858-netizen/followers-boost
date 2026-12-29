@@ -62,8 +62,8 @@
     @keyframes rainbowShift { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
     .offer-badge {
       position:absolute; top:-7px; right:8px; z-index:2;
-      font-size:9px; font-weight:900; letter-spacing:.3px; color:#fff;
-      padding:2px 7px; border-radius:999px; text-transform:uppercase;
+      font-size:8px; font-weight:900; letter-spacing:.2px; color:#fff;
+      padding:2px 6px; border-radius:999px; text-transform:uppercase;
       background:linear-gradient(270deg,#ff0055,#ff7a00,#ffd000,#00c853,#00b0ff,#7c3aed,#ff0055);
       background-size:300% 300%; animation:rainbowShift 2.2s ease infinite;
       box-shadow:0 3px 10px rgba(124,58,237,.35);
@@ -254,8 +254,8 @@
             <span class="tag">Open QR</span>
           </button>
         </div>
-        <label for="ig-link">Instagram / Facebook ID / Username / Link</label>
-        <input id="ig-link" type="text" placeholder="@your_username or profile/reel link" />
+        <label for="ig-link" id="link-label">Instagram Username / Link / Reels Link</label>
+        <input id="ig-link" type="text" placeholder="@username / profile link / reels link" />
         <label for="utr-input">UTR / Reference Number (12 digits)</label>
         <input id="utr-input" type="text" inputmode="numeric" maxlength="12" placeholder="12-digit UTR" />
         <div id="form-error" style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:8px;display:none;"></div>
@@ -301,43 +301,43 @@
     };
     const SERVICES = {
       followers: [
-        { id:"f-10k", title:"10K FOLLOWERS", sub:"Non Drop", isFollower:true, price:70 },
-        { id:"f-20k", title:"20K FOLLOWERS", sub:"Non Drop", isFollower:true, price:90 },
-        { id:"f-50k", title:"50K FOLLOWERS", sub:"Non Drop", isFollower:true, price:250 },
-        { id:"f-70k", title:"70K FOLLOWERS", sub:"Non Drop", isFollower:true, price:320 },
-        { id:"f-100k", title:"100K FOLLOWERS", sub:"Non Drop", isFollower:true, price:480 }
+        { id:"f-10k", title:"10K FOLLOWERS", sub:"Non Drop", platform:"ig", isFollower:true, price:70 },
+        { id:"f-20k", title:"20K FOLLOWERS", sub:"Non Drop", platform:"ig", isFollower:true, offer:"Today Offer", price:90 },
+        { id:"f-50k", title:"50K FOLLOWERS", sub:"Non Drop", platform:"ig", isFollower:true, price:250 },
+        { id:"f-70k", title:"70K FOLLOWERS", sub:"Non Drop", platform:"ig", isFollower:true, price:320 },
+        { id:"f-100k", title:"100K FOLLOWERS", sub:"Non Drop", platform:"ig", isFollower:true, price:480 }
       ],
       views: [
-        { id:"v-10k", title:"10K VIEWS", sub:"Reels Fast", price:40 },
-        { id:"v-20k", title:"20K VIEWS", sub:"Reels Fast", price:80 },
-        { id:"v-50k", title:"50K VIEWS", sub:"Reels Fast", price:139 },
-        { id:"v-70k", title:"70K VIEWS", sub:"Reels Fast", price:166 },
-        { id:"v-100k", title:"100K VIEWS", sub:"Reels Fast", price:270 }
+        { id:"v-10k", title:"10K VIEWS", sub:"Reels Fast", platform:"ig", price:40 },
+        { id:"v-20k", title:"20K VIEWS", sub:"Reels Fast", platform:"ig", price:80 },
+        { id:"v-50k", title:"50K VIEWS", sub:"Reels Fast", platform:"ig", price:139 },
+        { id:"v-70k", title:"70K VIEWS", sub:"Reels Fast", platform:"ig", price:166 },
+        { id:"v-100k", title:"100K VIEWS", sub:"Reels Fast", platform:"ig", price:270 }
       ],
-      bluetick: [{ id:"bt-life", title:"BLUE TICK LIFETIME", sub:"Verified Setup", price:189 }],
+      bluetick: [{ id:"bt-life", title:"BLUE TICK LIFETIME", sub:"Verified Setup", platform:"ig", price:189 }],
       likes: [
-        { id:"l-5k", title:"5K LIKES", sub:"Reels / Posts", price:48 },
-        { id:"l-10k", title:"10K LIKES", sub:"Reels / Posts", price:68 },
-        { id:"l-20k", title:"20K LIKES", sub:"Reels / Posts", price:79 },
-        { id:"l-50k", title:"50K LIKES", sub:"Reels / Posts", price:170 },
-        { id:"l-100k", title:"100K LIKES", sub:"Reels / Posts", price:280 }
+        { id:"l-5k", title:"5K LIKES", sub:"Reels / Posts", platform:"ig", price:48 },
+        { id:"l-10k", title:"10K LIKES", sub:"Reels / Posts", platform:"ig", price:68 },
+        { id:"l-20k", title:"20K LIKES", sub:"Reels / Posts", platform:"ig", price:79 },
+        { id:"l-50k", title:"50K LIKES", sub:"Reels / Posts", platform:"ig", price:170 },
+        { id:"l-100k", title:"100K LIKES", sub:"Reels / Posts", platform:"ig", price:280 }
       ],
       fbFollowers: [
-        { id:"fb-f-5k", title:"5K FB FOLLOWERS", sub:"Non Drop", isFollower:true, price:69 },
-        { id:"fb-f-10k", title:"10K FB FOLLOWERS", sub:"Non Drop", isFollower:true, offer:"Today Offer", price:95 },
-        { id:"fb-f-20k", title:"20K FB FOLLOWERS", sub:"Non Drop", isFollower:true, offer:"Today Offer", price:180 },
-        { id:"fb-f-50k", title:"50K FB FOLLOWERS", sub:"Non Drop", isFollower:true, price:350 },
-        { id:"fb-f-70k", title:"70K FB FOLLOWERS", sub:"Non Drop", isFollower:true, price:680 },
-        { id:"fb-f-100k", title:"100K FB FOLLOWERS", sub:"Non Drop", isFollower:true, price:990 }
+        { id:"fb-f-5k", title:"5K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, price:69 },
+        { id:"fb-f-10k", title:"10K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, offer:"Today Offer", price:95 },
+        { id:"fb-f-20k", title:"20K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, offer:"Today Offer", price:180 },
+        { id:"fb-f-50k", title:"50K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, price:350 },
+        { id:"fb-f-70k", title:"70K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, price:680 },
+        { id:"fb-f-100k", title:"100K FB FOLLOWERS", sub:"Non Drop", platform:"fb", isFollower:true, price:990 }
       ],
       fbBlueTick: [
-        { id:"fb-bt-life", title:"FB BLUE TICK LIFETIME", sub:"Non Drop", isFollower:true, isFbBlueTick:true, price:290 }
+        { id:"fb-bt-life", title:"FB BLUE TICK LIFETIME", sub:"Non Drop", platform:"fb", isFollower:true, isFbBlueTick:true, price:290 }
       ],
       fbLikes: [
-        { id:"fb-l-5k", title:"5K FB LIKES", sub:"Non Drop", isFollower:true, price:30 },
-        { id:"fb-l-10k", title:"10K FB LIKES", sub:"Non Drop", isFollower:true, price:59 },
-        { id:"fb-l-20k", title:"20K FB LIKES", sub:"Non Drop", isFollower:true, price:90 },
-        { id:"fb-l-50k", title:"50K FB LIKES", sub:"Non Drop", isFollower:true, price:260 }
+        { id:"fb-l-5k", title:"5K FB LIKES", sub:"Non Drop", platform:"fb", isFollower:true, price:30 },
+        { id:"fb-l-10k", title:"10K FB LIKES", sub:"Non Drop", platform:"fb", isFollower:true, price:59 },
+        { id:"fb-l-20k", title:"20K FB LIKES", sub:"Non Drop", platform:"fb", isFollower:true, price:90 },
+        { id:"fb-l-50k", title:"50K FB LIKES", sub:"Non Drop", platform:"fb", isFollower:true, price:260 }
       ]
     };
 
@@ -506,7 +506,18 @@
       document.getElementById("m-title").textContent=item.title;
       document.getElementById("m-sub").innerHTML=formatSub(item);
       document.getElementById("m-price").textContent="₹"+item.price;
-      document.getElementById("ig-link").value="";
+
+      const linkLabel = document.getElementById("link-label");
+      const linkInput = document.getElementById("ig-link");
+      if (item.platform === "fb") {
+        linkLabel.textContent = "Facebook Link / Reels Link";
+        linkInput.placeholder = "Facebook link paste / ফেসবুক লিংক দিন / Reels link";
+      } else {
+        linkLabel.textContent = "Instagram Username / Link / Reels Link";
+        linkInput.placeholder = "@username / profile link / reels link";
+      }
+
+      linkInput.value="";
       document.getElementById("utr-input").value="";
       document.getElementById("form-error").style.display="none";
       document.getElementById("checkout-form-view").style.display="block";
@@ -585,7 +596,9 @@
       const err = document.getElementById("form-error");
 
       if (!link) {
-        err.textContent = "Instagram / Facebook ID / Link দিন।";
+        err.textContent = selectedItem && selectedItem.platform === "fb"
+          ? "Facebook link / ফেসবুক লিংক দিন / Reels link।"
+          : "Instagram Username / Link / Reels Link দিন।";
         err.style.display = "block";
         return;
       }
